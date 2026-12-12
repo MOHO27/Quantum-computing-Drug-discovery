@@ -5,88 +5,126 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>کوانتوم و کشف دارو</title>
 <style>
-:root{--bg:#070713;--card:rgba(255,255,255,.05);--fg:#eef0ff;--mut:#a3a5cb;--a:#34d399;--b:#a78bfa;--line:rgba(255,255,255,.12);--glow:.35;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root{--bg:#070713;--card:rgba(255,255,255,.05);--fg:#eef0ff;--mut:#a3a5cb;--a:#34d399;--b:#a78bfa;--line:rgba(255,255,255,.12);--glow:.35;--dx:-1;--bd:270deg;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media (prefers-color-scheme:light){:root{--bg:#f3f2ff;--card:rgba(255,255,255,.78);--fg:#171633;--mut:#5d5f86;--a:#059669;--b:#6d3fe0;--line:rgba(60,50,140,.16);--glow:.12;color-scheme:light}}
+html[dir=ltr]{--dx:1;--bd:90deg}
 *{box-sizing:border-box}
 html,body{height:100%;margin:0}
 body{background:var(--bg);color:var(--fg);font-family:Vazirmatn,Tahoma,"Segoe UI",system-ui,sans-serif;line-height:1.7;overflow:hidden;position:relative}
+html[lang=en] body{font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.6}
 body::before{content:"";position:fixed;inset:0;background:radial-gradient(40vmax 40vmax at 15% 10%,var(--a),transparent 70%),radial-gradient(36vmax 36vmax at 95% 95%,var(--b),transparent 70%);opacity:var(--glow);animation:drift 14s ease-in-out infinite alternate}
 body::after{content:"";position:fixed;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:56px 56px;opacity:.35;-webkit-mask-image:radial-gradient(ellipse at center,#000 30%,transparent 80%);mask-image:radial-gradient(ellipse at center,#000 30%,transparent 80%)}
 @keyframes drift{to{transform:scale(1.15) translate(2%,2%)}}
 .deck{height:100%;position:relative;z-index:2}
-.slide{--c:var(--a);position:absolute;inset:0;display:flex;flex-direction:column;justify-content:safe center;padding:7vh 8vw 11vh;overflow-y:auto;opacity:0;visibility:hidden;transform:translateX(-50px) scale(.98);transition:opacity .5s,transform .5s,visibility .5s}
+.slide{--c:var(--a);position:absolute;inset:0;display:flex;flex-direction:column;justify-content:safe center;padding:8vh 8vw 12vh;overflow-y:auto;opacity:0;visibility:hidden;transform:translateX(calc(var(--dx)*50px)) scale(.98);transition:opacity .5s,transform .5s,visibility .5s}
+.slide[data-s=B]{--c:var(--b)}
 .slide.on{opacity:1;visibility:visible;transform:none}
-.slide.past{transform:translateX(50px) scale(.98)}
+.slide.past{transform:translateX(calc(var(--dx)*-50px)) scale(.98)}
 .g{background:linear-gradient(90deg,var(--a),var(--b));-webkit-background-clip:text;background-clip:text;color:transparent}
 h1{font-size:clamp(2.1rem,6.5vw,4.4rem);margin:0 0 1rem;line-height:1.3}
-h2{font-size:clamp(1.5rem,3.8vw,2.7rem);margin:0 0 1.3rem;line-height:1.35}
+h2{font-size:clamp(1.45rem,3.6vw,2.5rem);margin:0 0 1.1rem;line-height:1.35}
 .sub{color:var(--mut);font-size:clamp(1rem,2vw,1.4rem);max-width:40ch}
-ul{list-style:none;padding:0;margin:0;display:grid;gap:.75rem;max-width:60rem}
-li{font-size:clamp(.98rem,2vw,1.4rem);background:var(--card);border:1px solid var(--line);border-right:3px solid var(--c);border-radius:14px;padding:.8rem 1.1rem;backdrop-filter:blur(10px);opacity:0;transform:translateY(16px)}
-.on li{animation:up .55s forwards;animation-delay:calc(.15s + var(--i)*.13s)}
+ul{list-style:none;padding:0;margin:0;display:grid;gap:.6rem;max-width:62rem}
+li{font-size:clamp(.94rem,1.7vw,1.22rem);background:var(--card);border:1px solid var(--line);border-inline-start:3px solid var(--c);border-radius:14px;padding:.65rem 1rem;backdrop-filter:blur(10px);opacity:0;transform:translateY(16px)}
+li b,.card b{color:var(--c)}
+.on li{animation:up .55s forwards;animation-delay:calc(.15s + var(--i)*.1s)}
 @keyframes up{to{opacity:1;transform:none}}
-.on .cards,.on .scroll,.on .chain,.on .math,.on .ex{animation:fade .7s .2s both}
+.on .cards,.on .scroll,.on .chain,.on .math,.on .ex,.on .refs{animation:fade .7s .2s both}
 @keyframes fade{from{opacity:0;transform:translateY(12px)}}
-.ex{margin-top:1.2rem;color:var(--mut);font-size:clamp(.92rem,1.8vw,1.2rem);max-width:60rem}.ex b{color:var(--c)}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1rem;max-width:66rem}
-.card{background:var(--card);border:1px solid var(--line);border-top:3px solid var(--c);border-radius:16px;padding:1rem 1.2rem;font-size:clamp(.88rem,1.6vw,1.1rem);line-height:1.7;backdrop-filter:blur(10px)}
-.card h3{margin:0 0 .4rem;color:var(--c);font-size:1.2em}
-.card svg{display:block;width:100%;height:auto;max-height:110px;margin-bottom:.4rem}
-.chain{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin-top:.5rem;max-width:64rem}
+ul+.cards,ul+.scroll,ul+.chain,ul+.math,.cards+.ex,.scroll+.ex,.chain+.ex,.math+.ex{margin-top:1rem}
+.chain+.cards{margin-top:1rem}
+.ex{margin-top:1rem;color:var(--mut);font-size:clamp(.9rem,1.6vw,1.1rem);max-width:62rem}.ex b{color:var(--c)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:.8rem;max-width:68rem}
+.card{background:var(--card);border:1px solid var(--line);border-top:3px solid var(--c);border-radius:16px;padding:.9rem 1.1rem;font-size:clamp(.85rem,1.5vw,1.02rem);line-height:1.65;backdrop-filter:blur(10px)}
+.card h3{margin:0 0 .35rem;color:var(--c);font-size:1.15em}
+.card svg{display:block;width:100%;height:auto;max-height:100px;margin-bottom:.4rem}
+.chain{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;max-width:66rem}
 .chain b{color:var(--b);font-weight:400;font-size:1.2rem}
-.chain span{background:var(--card);border:1px solid var(--c);border-radius:10px;padding:.4rem .8rem;font-size:clamp(.85rem,1.6vw,1.1rem)}
+.chain b::before{content:"←"}
+html[dir=ltr] .chain b::before{content:"→"}
+.chain span{background:var(--card);border:1px solid var(--c);border-radius:10px;padding:.35rem .75rem;font-size:clamp(.82rem,1.5vw,1.02rem)}
 .chain span.d{border-color:var(--b)}
 .scroll{overflow-x:auto;max-width:100%}
-table{border-collapse:separate;border-spacing:6px;font-size:clamp(.85rem,1.8vw,1.2rem)}
-td,th{padding:.6rem 1rem;text-align:center;background:var(--card);border:1px solid var(--line);border-radius:10px}
+table{border-collapse:separate;border-spacing:5px;font-size:clamp(.82rem,1.6vw,1.08rem)}
+td,th{padding:.5rem .9rem;text-align:center;background:var(--card);border:1px solid var(--line);border-radius:10px}
 th{color:var(--c);font-weight:700;border-color:var(--c)}
 td:first-child{font-weight:700;color:var(--mut)}
 td.st{border-color:var(--c);color:var(--fg);font-weight:600}
 td.e{background:none;border-color:transparent}
-.math{direction:ltr;text-align:left;font-family:"Cambria Math",Cambria,Georgia,serif;font-style:italic;font-size:clamp(1.05rem,2.5vw,1.8rem);padding:1rem 1.4rem;border-radius:14px;border:1px solid var(--line);background:var(--card);margin:.2rem 0 0;overflow-x:auto;max-width:34rem}
-.bar{position:fixed;right:0;top:0;height:4px;width:0;background:linear-gradient(270deg,var(--a),var(--b));box-shadow:0 0 12px var(--b);transition:width .3s;z-index:5}
-.nav{position:fixed;bottom:calc(14px + env(safe-area-inset-bottom,0px));left:18px;display:flex;gap:8px;align-items:center;color:var(--mut);font-size:.9rem;z-index:5;direction:ltr}
-.nav button{background:var(--card);color:var(--fg);border:1px solid var(--line);border-radius:12px;width:40px;height:40px;font-size:1.1rem;cursor:pointer;backdrop-filter:blur(8px)}
-.nav button:hover{border-color:var(--b)}
-button:focus-visible{outline:2px solid var(--b);outline-offset:2px}
-@media (prefers-reduced-motion:reduce){*,body::before{animation:none!important;transition:none!important}li,.cards,.scroll,.chain,.math,.ex{opacity:1!important;transform:none!important}}
+.math{direction:ltr;text-align:left;font-family:"Cambria Math",Cambria,Georgia,serif;font-style:italic;font-size:clamp(1rem,2.3vw,1.6rem);padding:.8rem 1.3rem;border-radius:14px;border:1px solid var(--line);background:var(--card);overflow-x:auto;max-width:36rem}
+.rh{margin:1.3rem 0 .2rem;color:var(--mut);font-size:1rem}
+.slide[data-s=R] h1{font-size:clamp(1.8rem,5vw,3.2rem);margin-bottom:.2rem}
+.refs{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:.5rem .8rem;max-width:68rem;margin-top:.6rem}
+.refs a,.refs div{display:block;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:.45rem .8rem;font-size:clamp(.74rem,1.3vw,.92rem);line-height:1.5;color:var(--fg);text-decoration:none;overflow-wrap:anywhere;backdrop-filter:blur(8px)}
+.refs a:hover{border-color:var(--b)}
+.refs b{display:block;color:var(--b);font-weight:600;font-size:.82em}
+.refs i{display:block;font-style:normal;color:var(--mut);direction:ltr;text-align:left;font-size:.85em}
+.bar{position:fixed;inset-inline-start:0;top:0;height:4px;width:0;background:linear-gradient(var(--bd),var(--a),var(--b));box-shadow:0 0 12px var(--b);transition:width .3s;z-index:5}
+.nav{position:fixed;bottom:calc(14px + env(safe-area-inset-bottom,0px));inset-inline-end:18px;display:flex;gap:8px;align-items:center;color:var(--mut);font-size:.9rem;z-index:5}
+.ctl{position:fixed;top:calc(14px + env(safe-area-inset-top,0px));inset-inline-end:16px;z-index:6}
+.nav button,.ctl button{background:var(--card);color:var(--fg);border:1px solid var(--line);border-radius:12px;font:inherit;cursor:pointer;backdrop-filter:blur(8px)}
+.nav button{width:40px;height:40px;font-size:1.1rem}
+.ctl button{padding:.45rem .9rem;font-size:.85rem}
+.nav button:hover,.ctl button:hover{border-color:var(--b)}
+button:focus-visible,a:focus-visible{outline:2px solid var(--b);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,body::before{animation:none!important;transition:none!important}li,.cards,.scroll,.chain,.math,.ex,.refs{opacity:1!important;transform:none!important}}
 </style>
 </head>
 <body>
 <div class="bar" id="bar"></div>
+<div class="ctl"><button id="lg"></button></div>
 <main class="deck" id="deck"></main>
-<div class="nav"><button id="next" aria-label="بعدی">→</button><span id="count"></span><button id="prev" aria-label="قبلی">←</button></div>
+<div class="nav"><button id="prev"></button><span id="count"></span><button id="next"></button></div>
 <script>
 function C(a){return '<div class="cards">'+a.map(function(c){return '<div class="card">'+(c[2]||'')+'<h3>'+c[0]+'</h3>'+c[1]+'</div>'}).join('')+'</div>'}
-function CH(a,cl){return '<div class="chain">'+a.map(function(x,k){return (k?'<b>←</b>':'')+'<span'+(cl&&cl[k]?' class="'+cl[k]+'"':'')+'>'+x+'</span>'}).join('')+'</div>'}
+function CH(a,cl){return '<div class="chain">'+a.map(function(x,k){return (k?'<b></b>':'')+'<span'+(cl&&cl[k]?' class="'+cl[k]+'"':'')+'>'+x+'</span>'}).join('')+'</div>'}
 function TB(r){return '<div class="scroll"><table><tr>'+r[0].map(function(h){return '<th>'+h+'</th>'}).join('')+'</tr>'+r.slice(1).map(function(w){return '<tr>'+w.map(function(c){return '<td>'+c+'</td>'}).join('')+'</tr>'}).join('')+'</table></div>'}
 function M(x){return '<div class="math">'+x+'</div>'}
-var THX={s:'T',t:'<span class="g">از توجه شما سپاسگزاریم</span>',sub:'پرسش؟'};
-var S=[
-{s:'T',t:'<span class="g">محاسبات کوانتومی و کشف داروهای جدید</span>',sub:'وقتی شبیه‌سازی مولکول‌ها از رایانه‌ای هم‌جنس خودشان کمک می‌گیرد'},
-{t:'چرا کشف دارو سخت است؟',p:['مولکول‌ها و واکنش‌های شیمیایی از قوانین مکانیک کوانتومی پیروی می‌کنند','شبیه‌سازی دقیق مولکول‌های بزرگ برای رایانه‌های کلاسیک بسیار پرهزینه است، چون حجم محاسبات با اندازهٔ مولکول به‌سرعت زیاد می‌شود','توسعهٔ یک دارو معمولاً سال‌ها (حدود ۱۰ تا ۱۵ سال) و هزینهٔ بسیار زیادی می‌برد']},
-{t:'ایدهٔ کوانتومی',p:['کیوبیت می‌تواند ترکیبی از حالت‌های ۰ و ۱ باشد (برهم‌نهی)','درهم‌تنیدگی بین کیوبیت‌ها ارتباط‌های قوی می‌سازد','n کیوبیت فضای حالتی به اندازهٔ 2<sup>n</sup> را نمایندگی می‌کند؛ همان ساختاری که حالت‌های کوانتومی مولکول‌ها دارند','پس سامانهٔ کوانتومی برای شبیه‌سازی سامانه‌های کوانتومی مناسب است (ایدهٔ ریچارد فاینمن، ۱۹۸۱)']},
-{t:'کاربردها در طراحی دارو',s:'B',raw:C([['شبیه‌سازی مولکول','محاسبهٔ انرژی و ساختار الکترونی مولکول‌ها، مثلاً با الگوریتم VQE.'],['برهم‌کنش دارو و پروتئین','برآورد دقیق‌تر اتصال دارو به هدف زیستی.'],['غربالگری و بهینه‌سازی','جست‌وجو در فضای بزرگ ترکیبات با الگوریتم‌هایی مثل QAOA.'],['یادگیری ماشین کوانتومی','کمک به مدل‌های پیش‌بینی خواص مولکولی؛ هنوز در مرحلهٔ پژوهش.']])},
-{t:'روند کار',raw:CH(['انتخاب هدف دارویی','مدل‌سازی مولکول','محاسبهٔ کوانتومی','فهرست کاندیداهای برتر','آزمایش آزمایشگاهی'],['','','d','','']),x:'رایانهٔ کوانتومی جای آزمایش را نمی‌گیرد؛ فهرست کاندیداها را دقیق‌تر می‌کند.'},
-{t:'وضعیت و چالش‌ها',s:'B',p:['رایانه‌های امروزی «نویزی و در مقیاس متوسط» (NISQ) هستند؛ تعداد کیوبیت و دقت آن‌ها محدود است','مولکول‌های دارویی واقعی به تصحیح خطا و کیوبیت‌های بسیار بیشتری نیاز دارند','بیشتر آزمایش‌ها تاکنون روی مولکول‌های کوچک و با روش‌های ترکیبی کلاسیک-کوانتومی انجام شده است']},
-THX];
+var T={fa:{thx:'از توجه شما سپاسگزاریم',ref:'منابع استفاده‌شده',v:'ویدیو',w:'وب',b:'کتاب / مقاله',tog:'English',nx:'←',pv:'→',nxl:'بعدی',pvl:'قبلی'},en:{thx:'Thank you',ref:'References used',v:'Video',w:'Web',b:'Book / Paper',tog:'فارسی',nx:'→',pv:'←',nxl:'Next',pvl:'Previous'}};
+var FA=[
+{s:'T',t:'<span class="g">محاسبات کوانتومی و کشف داروهای جدید</span>',sub:'چگونه رایانه‌ای که از قوانین کوانتومی پیروی می‌کند می‌تواند به شبیه‌سازی مولکول‌ها و طراحی دارو کمک کند'},
+{t:'مبانی محاسبات کوانتومی',p:['<b>کیوبیت:</b> واحد اطلاعات کوانتومی؛ برخلاف بیت که ۰ یا ۱ است، کیوبیت می‌تواند در <b>برهم‌نهی</b> ترکیبی از هر دو حالت باشد','<b>درهم‌تنیدگی:</b> همبستگی قوی بین کیوبیت‌ها که در سامانه‌های کلاسیک نظیر ندارد','<b>تداخل:</b> الگوریتم کوانتومی طوری طراحی می‌شود که مسیرهای محاسباتی درست تقویت و نادرست حذف شوند','با <b>اندازه‌گیری</b>، حالت کوانتومی به یک نتیجهٔ ۰ یا ۱ فرو می‌ریزد؛ پس باید الگوریتم را بارها اجرا و آمار گرفت']},
+{t:'چرا کشف دارو دشوار و پرهزینه است؟',s:'B',e:C([['شناسایی هدف زیستی','پیدا کردن پروتئین یا ژنی که در بیماری نقش دارد و فعالیتش را می‌توان با دارو تغییر داد.'],['یافتن ترکیب‌های اولیه','غربال کردن کتابخانه‌های بزرگ ترکیب‌ها (در آزمایشگاه یا با رایانه) برای یافتن مواردی که به هدف می‌چسبند.'],['بهینه‌سازی ترکیب','تغییر ساختار شیمیایی ترکیب امیدوارکننده تا اتصال قوی‌تر، اثر اختصاصی‌تر و خواص ایمن‌تر (جذب، سمیت) پیدا کند. محاسبهٔ دقیق انرژی مولکول‌ها بیشتر در این دو مرحله به کار می‌آید.'],['آزمایش پیش‌بالینی','بررسی ایمنی و اثر روی سلول‌ها و حیوانات، پیش از آزمایش روی انسان.'],['آزمایش‌های بالینی','سه فاز روی انسان: فاز ۱ ایمنی در گروه کوچک، فاز ۲ اثربخشی و عوارض، فاز ۳ تأیید در گروه بزرگ.'],['تأیید و عرضه','نهادهای نظارتی (مثل FDA) شواهد را بررسی می‌کنند؛ پس از تأیید نیز ایمنی دارو پایش می‌شود.']]),raw:CH(['شناسایی هدف زیستی','یافتن ترکیب‌های اولیه','بهینه‌سازی ترکیب','آزمایش پیش‌بالینی','آزمایش‌های بالینی','تأیید و عرضه'],['','','','','d','d']),x:'کل فرایند معمولاً حدود ۱۰ تا ۱۵ سال طول می‌کشد و اغلب بیش از یک میلیارد دلار هزینه دارد؛ حدود ۹۰٪ داروهای واردشده به آزمایش‌های بالینی در نهایت شکست می‌خورند. شبیه‌سازی دقیق‌تر در مراحل اول می‌تواند کاندیداهای ضعیف را زودتر حذف کند.'},
+{t:'چرا رایانهٔ کلاسیک کم می‌آورد؟',p:['رفتار الکترون‌های یک مولکول را معادلهٔ شرودینگر توصیف می‌کند، اما حل دقیق آن برای مولکول‌های بزرگ عملاً ممکن نیست','حالت n ذره (مثلاً اوربیتال اسپینی) با حدود 2<sup>n</sup> دامنه توصیف می‌شود؛ حافظه و زمان با اندازهٔ مولکول <b>نمایی</b> رشد می‌کند','روش‌های کلاسیک (مثل DFT و میدان نیرو) تقریبی‌اند و برای برهم‌کنش‌های پیچیده، مثل ترکیب‌هایی با فلزات یا واکنش‌های قوی، دقت کافی ندارند','هدف: «دقت شیمیایی»، یعنی خطای انرژی حدود ۱ کیلوکالری بر مول'],raw:M('حالت n کیوبیت: 2ⁿ دامنه ⇒ 50 کیوبیت ≈ 18 پتابایت حافظهٔ کلاسیک')},
+{t:'ایدهٔ اصلی: شبیه‌سازی کوانتومی با سامانهٔ کوانتومی',s:'B',p:['ریچارد فاینمن در سال ۱۹۸۱ پیشنهاد کرد برای شبیه‌سازی طبیعت کوانتومی از خود سامانه‌های کوانتومی استفاده کنیم','مولکول با یک «هامیلتونی» توصیف می‌شود؛ آن را به عملگرهای قابل اجرا روی کیوبیت‌ها تبدیل می‌کنند (مثلاً با نگاشت جردن-ویگنر)، به‌طوری که هر اوربیتال اسپینی یک کیوبیت می‌شود','سپس رایانهٔ کوانتومی حالت پایهٔ مولکول (کم‌ترین انرژی) را پیدا می‌کند؛ این انرژی پایداری و واکنش‌پذیری مولکول را تعیین می‌کند','این همان ماهیت کوانتومی مسئله است، پس سخت‌افزار کوانتومی با آن «هم‌زبان» است']},
+{t:'الگوریتم‌های اصلی',raw:C([['VQE (ویژه‌حل‌گر کوانتومی تغییراتی)','الگوریتم ترکیبی: مدار کوانتومی کوتاه انرژی را اندازه می‌گیرد و بهینه‌ساز کلاسیک پارامترها را به‌روز می‌کند. مناسب سخت‌افزار امروزی.'],['QPE (تخمین فاز کوانتومی)','انرژی را با دقت بسیار بالا به دست می‌دهد، اما به رایانهٔ کوانتومی بدون خطا و بزرگ نیاز دارد.'],['QAOA و بهینه‌سازی','برای مسائل ترکیبیاتی مثل انتخاب بهترین ترکیب یا جای‌گیری مولکول؛ هنوز مزیت آن اثبات نشده.'],['یادگیری ماشین کوانتومی','کمک به مدل‌های پیش‌بینی خواص مولکولی؛ در مرحلهٔ پژوهش.']])},
+{t:'کاربردها در طراحی دارو',s:'B',raw:C([['محاسبهٔ ساختار الکترونی','انرژی و ساختار مولکول‌ها، به‌ویژه واکنش‌پذیری و حالت‌های برانگیخته.'],['برهم‌کنش دارو و پروتئین','برآورد دقیق‌تر انرژی اتصال دارو به هدف زیستی (Binding affinity).'],['طراحی کاتالیزور','شبیه‌سازی کاتالیزورهای مؤثر در سنتز ترکیب‌های دارویی.'],['غربالگری و بهینه‌سازی','محدود کردن فضای عظیم ترکیب‌های ممکن به کاندیداهای امیدوارکننده.']])},
+{t:'جایگاه در فرایند و چالش‌ها',p:['رایانهٔ کوانتومی جای آزمایش را نمی‌گیرد؛ فهرست کاندیداها را دقیق‌تر می‌کند و آزمایش‌ها را هدفمند می‌سازد','<b>NISQ:</b> دستگاه‌های امروزی «نویزی و در مقیاس متوسط»اند؛ تعداد کیوبیت و دقت گیت‌ها محدود است و حالت کوانتومی با نویز (ناهم‌دوسی) خراب می‌شود','مولکول‌های دارویی واقعی به تصحیح خطای کوانتومی و کیوبیت‌های منطقی بسیار بیشتر نیاز دارند','تاکنون سخت‌افزار کوانتومی مولکول‌های کوچک (مثل H₂، LiH و BeH₂) را شبیه‌سازی کرده و روش‌های ترکیبی کلاسیک-کوانتومی برای قطعه‌هایی از مسائل بزرگ‌تر گزارش شده‌اند']},
+{t:'جمع‌بندی',s:'B',p:['مولکول‌ها ذاتاً کوانتومی‌اند و شبیه‌سازی دقیق آن‌ها برای رایانهٔ کلاسیک به‌سرعت دشوار می‌شود','رایانهٔ کوانتومی با VQE، QPE و روش‌های وابسته می‌تواند انرژی و برهم‌کنش مولکول‌ها را دقیق‌تر برآورد کند','امروز هنوز در مرحلهٔ پژوهش و روش‌های ترکیبی هستیم؛ مزیت عملی بزرگ به سخت‌افزار بدون خطا وابسته است']}
+];
+var EN=[
+{s:'T',t:'<span class="g">Quantum Computing and New Drug Discovery</span>',sub:'How a computer that follows quantum rules can help simulate molecules and design drugs'},
+{t:'Quantum computing basics',p:['<b>Qubit:</b> the unit of quantum information; unlike a bit that is 0 or 1, a qubit can be in a <b>superposition</b> of both','<b>Entanglement:</b> strong correlation between qubits that classical systems cannot reproduce','<b>Interference:</b> a quantum algorithm is designed so that correct computational paths reinforce and wrong ones cancel','On <b>measurement</b> the state collapses to a 0 or 1, so the algorithm is run many times and results are averaged']},
+{t:'Why drug discovery is hard and costly',s:'B',e:C([['Identify a biological target','Find a protein or gene involved in the disease whose activity a drug could change.'],['Find initial compounds','Screen large libraries of compounds (in the lab or by computer) for ones that bind to the target.'],['Optimize the compound','Modify the chemical structure of a promising compound for stronger binding, more specific action and safer properties (absorption, toxicity). Accurate molecular energy calculations help mostly in these two stages.'],['Preclinical testing','Test safety and effect in cells and animals before any human trial.'],['Clinical trials','Three phases in people: phase 1 safety in a small group, phase 2 effectiveness and side effects, phase 3 confirmation in a large group.'],['Approval and launch','Regulators (such as the FDA) review the evidence; after approval, safety continues to be monitored.']]),raw:CH(['Identify a biological target','Find initial compounds','Optimize the compound','Preclinical testing','Clinical trials','Approval and launch'],['','','','','d','d']),x:'The whole process usually takes about 10 to 15 years and often costs over a billion dollars; roughly 90% of drugs that enter clinical trials eventually fail. More accurate simulation in the early stages could weed out weak candidates sooner.'},
+{t:'Why classical computers fall short',p:['The Schrödinger equation describes a molecule’s electrons, but solving it exactly for large molecules is practically impossible','The state of n particles (for example spin orbitals) needs about 2<sup>n</sup> amplitudes; memory and time grow <b>exponentially</b> with molecule size','Classical methods (such as DFT and force fields) are approximations and lose accuracy for complex interactions, such as compounds with metals or strongly correlated reactions','The target is “chemical accuracy”: an energy error of about 1 kcal/mol'],raw:M('n qubits: 2ⁿ amplitudes ⇒ 50 qubits ≈ 18 petabytes of classical memory')},
+{t:'The key idea: simulate quantum with quantum',s:'B',p:['In 1981 Richard Feynman proposed using quantum systems themselves to simulate quantum nature','A molecule is described by a “Hamiltonian”; it is converted into operators that run on qubits (for example with the Jordan-Wigner mapping), so each spin orbital becomes one qubit','The quantum computer then finds the molecule’s ground state (lowest energy), which determines its stability and reactivity','Because the problem is itself quantum, quantum hardware “speaks its language”']},
+{t:'Main algorithms',raw:C([['VQE (Variational Quantum Eigensolver)','A hybrid algorithm: a short quantum circuit measures the energy and a classical optimizer updates the parameters. Suited to today’s hardware.'],['QPE (Quantum Phase Estimation)','Gives energy with very high accuracy, but needs a large, error-free quantum computer.'],['QAOA and optimization','For combinatorial problems such as choosing the best compound or molecular docking; advantage not yet proven.'],['Quantum machine learning','Helps models that predict molecular properties; still at the research stage.']])},
+{t:'Applications in drug design',s:'B',raw:C([['Electronic structure','Energy and structure of molecules, especially reactivity and excited states.'],['Drug–protein interaction','More accurate estimates of binding energy between a drug and its biological target.'],['Catalyst design','Simulating catalysts that help synthesize drug compounds.'],['Screening and optimization','Narrowing the huge space of possible compounds to promising candidates.']])},
+{t:'Where it fits and the challenges',p:['A quantum computer does not replace experiments; it sharpens the candidate list and makes experiments more targeted','<b>NISQ:</b> today’s devices are “noisy intermediate-scale”; qubit counts and gate accuracy are limited and noise (decoherence) corrupts the quantum state','Real drug molecules need quantum error correction and far more logical qubits','So far, quantum hardware has simulated small molecules (such as H₂, LiH and BeH₂), and hybrid classical-quantum methods have been reported for fragments of larger problems']},
+{t:'Summary',s:'B',p:['Molecules are inherently quantum, and simulating them exactly quickly becomes hard for classical computers','With VQE, QPE and related methods, a quantum computer can estimate molecular energies and interactions more accurately','Today we are still at the research and hybrid stage; a large practical advantage depends on error-free hardware']}
+];
+var REF=[['v','Impact Quantum podcast: The Role of Quantum Computing in the Future of Drug Discovery','https://youtu.be/J0xbQzSoW-k'],['w','IBM Think: How quantum computers model molecules','https://www.ibm.com/think/podcasts/the-coherence-times/quantum-computers-model-molecules'],['w','Wikipedia: Quantum computing','https://en.wikipedia.org/wiki/Quantum_computing'],['w','Wikipedia: Variational quantum eigensolver','https://en.wikipedia.org/wiki/Variational_quantum_eigensolver'],['b','Nielsen & Chuang, Quantum Computation and Quantum Information (Cambridge University Press)',''],['b','Feynman, Simulating Physics with Computers, Int. J. Theoretical Physics (1982)',''],['b','Kandala et al., Hardware-efficient variational quantum eigensolver for small molecules and quantum magnets, Nature (2017)','']];
 
-var d=document.getElementById('deck'),bar=document.getElementById('bar'),cnt=document.getElementById('count'),i=0,n=S.length;
-S.forEach(function(o){var e=document.createElement('section');e.className='slide';
- e.innerHTML=o.s==='T'?'<h1>'+o.t+'</h1><div class="sub">'+o.sub+'</div>':'<h2>'+o.t+'</h2>'+(o.p?'<ul>'+o.p.map(function(x,k){return '<li style="--i:'+k+'">'+x+'</li>'}).join('')+'</ul>':'')+(o.raw||'')+(o.x?'<div class="ex">'+o.x+'</div>':'');
- d.appendChild(e)});
-var el=d.children;
-function go(k){i=Math.max(0,Math.min(n-1,k));for(var j=0;j<n;j++)el[j].className='slide'+(j===i?' on':j<i?' past':'');bar.style.width=((i+1)/n*100)+'%';cnt.textContent=(i+1).toLocaleString('fa')+' / '+n.toLocaleString('fa')}
-document.getElementById('next').onclick=function(){go(i+1)};
-document.getElementById('prev').onclick=function(){go(i-1)};
-document.addEventListener('keydown',function(e){
- if(['ArrowDown','PageDown',' ','ArrowLeft'].indexOf(e.key)>-1){e.preventDefault();go(i+1)}
- if(['ArrowUp','PageUp','ArrowRight'].indexOf(e.key)>-1){e.preventDefault();go(i-1)}
+var lang='fa',i=0,n=0,el,d=document.getElementById('deck'),bar=document.getElementById('bar'),cnt=document.getElementById('count'),pv=document.getElementById('prev'),nx=document.getElementById('next'),lg=document.getElementById('lg');
+function build(){
+ var t=T[lang],S=(lang==='fa'?FA:EN).concat([{s:'R'}]),h=document.documentElement;
+ h.lang=lang;h.dir=lang==='fa'?'rtl':'ltr';n=S.length;d.innerHTML='';
+ S.forEach(function(o){var e=document.createElement('section');e.className='slide';e.dataset.s=o.s||'A';
+  e.innerHTML=o.s==='T'?'<h1>'+o.t+'</h1><div class="sub">'+o.sub+'</div>':o.s==='R'?'<h1><span class="g">'+t.thx+'</span></h1><div class="rh">'+t.ref+'</div><div class="refs">'+REF.map(function(r){var x='<b>'+t[r[0]]+'</b><span dir="ltr">'+r[1]+'</span>';return r[2]?'<a href="'+r[2]+'" target="_blank" rel="noopener">'+x+'<i>'+r[2].replace(/^https?:\/\/(www\.)?/,'')+'</i></a>':'<div>'+x+'</div>'}).join('')+'</div>':'<h2>'+o.t+'</h2>'+(o.p?'<ul>'+o.p.map(function(x,k){return '<li style="--i:'+k+'">'+x+'</li>'}).join('')+'</ul>':'')+(o.raw||'')+(o.e||'')+(o.x?'<div class="ex">'+o.x+'</div>':'');
+  d.appendChild(e)});
+ el=d.children;lg.textContent=t.tog;pv.textContent=t.pv;nx.textContent=t.nx;pv.setAttribute('aria-label',t.pvl);nx.setAttribute('aria-label',t.nxl);
+go(i)}
+function go(k){i=Math.max(0,Math.min(n-1,k));for(var j=0;j<n;j++)el[j].className='slide'+(j===i?' on':j<i?' past':'');bar.style.width=((i+1)/n*100)+'%';cnt.textContent=(i+1).toLocaleString(lang)+' / '+n.toLocaleString(lang)}
+nx.onclick=function(){go(i+1)};pv.onclick=function(){go(i-1)};
+lg.onclick=function(){lang=lang==='fa'?'en':'fa';build()};
+document.addEventListener('keydown',function(e){var fa=lang==='fa';
+ if(['ArrowDown','PageDown',' ',fa?'ArrowLeft':'ArrowRight'].indexOf(e.key)>-1){e.preventDefault();go(i+1)}
+ if(['ArrowUp','PageUp',fa?'ArrowRight':'ArrowLeft'].indexOf(e.key)>-1){e.preventDefault();go(i-1)}
  if(e.key==='Home')go(0);if(e.key==='End')go(n-1)});
 var x0=null;
 document.addEventListener('touchstart',function(e){x0=e.touches[0].clientX},{passive:true});
-document.addEventListener('touchend',function(e){if(x0===null)return;var dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>50)go(i+(dx>0?1:-1));x0=null});
-go(0);
+document.addEventListener('touchend',function(e){if(x0===null)return;var dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>50)go(i+((dx<0)===(lang!=='fa')?1:-1));x0=null});
+build();
 </script>
 </body>
 </html>
